@@ -1,26 +1,12 @@
 # 时间的朋友 · 80∶13 KV 演绎与动态循环
 
-**12 月 30 日晚版**　3840 × 624 · 25 帧/秒 · H.264 · BT.709 · 无声
+**12 月 30 日晚版**　[下载完整工程 ZIP](https://github.com/guokeee994-cyber/friend-of-time-kv-80x13/archive/refs/heads/main.zip)
 
-## 直接看片
+工程包含完整演绎的全部镜头、动态循环和两者共用的素材。下载后完整解压，保留全部目录。视频由本机渲染生成，仓库中仅带制作所需的源素材。
 
-从下表下载可直接播放、剪辑的小样。无需登录 GitHub，也无需安装渲染环境。
+工程使用 Python 和 OpenGL，包含原始 15360 × 2496 图层、时钟底片、纹理、笔路、机位、时间表和着色器。无需私库、Git LFS 或外接素材盘。此版本默认输出 3840 × 624、25 帧/秒、H.264、BT.709 的无声小样。
 
-| 文件 | 时长 | 内容 |
-| --- | ---: | --- |
-| [完整演绎 MP4](https://github.com/guokeee994-cyber/friend-of-time-kv-80x13/releases/download/v1.0.0/KV-80x13-film.mp4) | 22 秒 | 表盘、笔触转场、近景、转弯、俯拍、穿字、落版，共 550 帧 |
-| [独立末镜 MP4](https://github.com/guokeee994-cyber/friend-of-time-kv-80x13/releases/download/v1.0.0/KV-80x13-ending.mp4) | 4.68 秒 | 完整演绎的第 433–549 帧，适合替换旧版片尾 |
-| [动态循环 MP4](https://github.com/guokeee994-cyber/friend-of-time-kv-80x13/releases/download/v1.0.0/KV-80x13-loop.mp4) | 30 秒 | 固定标题，外围笔触、十字线和彩点循环，共 750 帧 |
-
-在 25 fps 时间线上，将完整演绎与循环直接硬切，在第 22 秒开始循环。只换末镜时，从原演绎第 433 帧（17 秒 18 帧，按 0 起算）替换到结束。无需再在完整演绎与循环之间插入独立末镜。
-
-## 下载可编辑工程
-
-[下载 v1.0.0 工程 ZIP](https://github.com/guokeee994-cyber/friend-of-time-kv-80x13/archive/refs/tags/v1.0.0.zip) · [查看发布文件](https://github.com/guokeee994-cyber/friend-of-time-kv-80x13/releases/tag/v1.0.0)
-
-工程使用 Python 和 OpenGL，包含原始 15360 × 2496 图层、时钟底片、纹理、笔路、机位、时间表和着色器。下载后完整解压，保留全部目录。没有私库、Git LFS 或外接素材盘依赖。此版本按 80∶13 小样尺寸渲染，未提供全屏播放母版。
-
-### 快速启动
+## 快速启动
 
 1. 安装 64 位 Python 3.12。已安装 uv 也可以。首次启动联网安装依赖，后续可离线渲染。请在本机可写目录下解压，建议保留 5 GB 以上可用空间。
 2. **Windows** 双击 `Start-Windows.cmd`。**macOS** 打开 `Start-Mac.command`，也可以在终端进入工程目录运行 `sh Start-Mac.command`。
@@ -28,7 +14,17 @@
 
 建议在支持桌面 OpenGL 4.1 Core 或更高版本的设备运行。完整工程要求最大纹理宽度至少 15360 像素、至少 14 个片元纹理单元。单独渲染循环时，纹理宽度至少 7680 像素。使用 imageio-ffmpeg 自带的 FFmpeg。实测环境为 Apple M4 和 Python 3.12，Windows 启动入口尚未在实机验证。
 
-### 用命令行
+## 渲染结果
+
+| 本机生成的文件 | 时长 | 内容 |
+| --- | ---: | --- |
+| `KV-80x13-film.mp4` | 22 秒 | 表盘、笔触转场、近景、转弯、俯拍、穿字、落版，共 550 帧 |
+| `KV-80x13-ending.mp4` | 4.68 秒 | 完整演绎的第 433–549 帧，适合替换旧版片尾 |
+| `KV-80x13-loop.mp4` | 30 秒 | 固定标题，外围笔触、十字线和彩点循环，共 750 帧 |
+
+在 25 fps 时间线上，完整演绎播完后从第 22 秒开始循环。完整演绎已包含末镜。单独替换旧版片尾时，从第 433 帧（17 秒 18 帧，按 0 起算）替换到结束。
+
+## 用命令行
 
 在解压目录运行。下列示例使用 macOS，Windows 可把 `python3.12` 换为 `py -3.12`。
 
